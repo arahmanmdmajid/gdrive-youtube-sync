@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Library, Users, UserCog, LogOut, GraduationCap, Sun, Moon, CalendarDays, Headphones } from "lucide-react";
-import { getStoredUser } from "@/lib/auth";
+import { getStoredUser, isLoggedIn } from "@/lib/auth";
 import { logout } from "@/lib/student-api";
 import { useTheme } from "@/lib/theme";
 
@@ -11,8 +11,11 @@ export function StudentLayout({ children }: { children: ReactNode }) {
   const user = getStoredUser();
   const { theme, toggleTheme } = useTheme();
 
-  const navigation =
-    user?.role === "admin"
+  // Signed-out visitors (the public hadith page) get no menu, only a way to sign in.
+  const signedIn = isLoggedIn();
+  const navigation = !signedIn
+    ? []
+    : user?.role === "admin"
       ? [
           { name: "Subjects", href: "/", icon: BookOpen },
           { name: "Library", href: "/library", icon: Library },
@@ -57,10 +60,16 @@ export function StudentLayout({ children }: { children: ReactNode }) {
             >
               {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </Button>
-            <Button variant="ghost" size="sm" className="gap-1.5" onClick={logout} title="Sign out">
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">{user?.displayName ?? "Sign out"}</span>
-            </Button>
+            {signedIn ? (
+              <Button variant="ghost" size="sm" className="gap-1.5" onClick={logout} title="Sign out">
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">{user?.displayName ?? "Sign out"}</span>
+              </Button>
+            ) : (
+              <Link href="/login">
+                <Button size="sm">Sign in</Button>
+              </Link>
+            )}
           </nav>
         </div>
       </header>
