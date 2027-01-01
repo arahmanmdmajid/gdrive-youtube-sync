@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Library, Users, UserCog, LogOut, GraduationCap, Sun, Moon, CalendarDays } from "lucide-react";
+import { BookOpen, Library, Users, UserCog, LogOut, GraduationCap, Sun, Moon, CalendarDays, Headphones } from "lucide-react";
 import { getStoredUser } from "@/lib/auth";
 import { logout } from "@/lib/student-api";
 import { useTheme } from "@/lib/theme";
@@ -16,6 +16,7 @@ export function StudentLayout({ children }: { children: ReactNode }) {
       ? [
           { name: "Subjects", href: "/", icon: BookOpen },
           { name: "Library", href: "/library", icon: Library },
+          { name: "Hifz Ahadith", href: "/hadith", icon: Headphones },
           { name: "Schedule", href: "/schedule", icon: CalendarDays },
           { name: "Class progress", href: "/class", icon: Users },
           { name: "Manage students", href: "/admin/students", icon: UserCog },
@@ -23,6 +24,7 @@ export function StudentLayout({ children }: { children: ReactNode }) {
       : [
           { name: "Subjects", href: "/", icon: BookOpen },
           { name: "Library", href: "/library", icon: Library },
+          { name: "Hifz Ahadith", href: "/hadith", icon: Headphones },
           { name: "Schedule", href: "/schedule", icon: CalendarDays },
         ];
 
@@ -32,7 +34,7 @@ export function StudentLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-3xl px-8 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-semibold text-sm">
             <GraduationCap className="h-5 w-5 text-primary" />
-            <span>Class Lectures</span>
+            <span className="hidden sm:inline">Class Lectures</span>
           </div>
           <nav className="flex items-center gap-1">
             {navigation.map((item) => {
