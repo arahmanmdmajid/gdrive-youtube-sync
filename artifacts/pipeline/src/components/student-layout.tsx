@@ -34,12 +34,12 @@ export function StudentLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-[100dvh] bg-background">
       <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="mx-auto max-w-3xl px-8 py-3 flex items-center justify-between gap-3">
+        <div className="mx-auto max-w-3xl px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-semibold text-sm">
             <GraduationCap className="h-5 w-5 text-primary" />
             <span className="hidden sm:inline">Class Lectures</span>
           </div>
-          <nav className="flex items-center gap-1">
+          <nav className="flex flex-wrap items-center gap-1">
             {navigation.map((item) => {
               const isActive = location === item.href;
               return (
