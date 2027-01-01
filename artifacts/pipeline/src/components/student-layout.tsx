@@ -46,7 +46,7 @@ export function StudentLayout({ children }: { children: ReactNode }) {
                 <Link key={item.name} href={item.href}>
                   <Button variant={isActive ? "secondary" : "ghost"} size="sm" className="gap-1.5">
                     <item.icon className="h-4 w-4" />
-                    <span className="hidden sm:inline">{item.name}</span>
+                    <span className="sr-only sm:not-sr-only">{item.name}</span>
                   </Button>
                 </Link>
               );
