@@ -107,10 +107,9 @@ function StudentRouter() {
           <StudentLibraryCategory />
         </RequireStudent>
       </Route>
+      {/* Open without sign-in, for quick access. */}
       <Route path="/hadith">
-        <RequireStudent>
-          <StudentHadith />
-        </RequireStudent>
+        <StudentHadith />
       </Route>
       <Route path="/schedule">
         <RequireStudent>
