@@ -19,6 +19,7 @@ import AdminActivity from "@/pages/student/admin-activity";
 import StudentLibrary from "@/pages/student/library";
 import StudentLibraryCategory from "@/pages/student/library-category";
 import StudentSchedule from "@/pages/student/schedule";
+import StudentHadith from "@/pages/student/hadith";
 
 const Layout = lazy(() => import("@/components/layout").then((m) => ({ default: m.Layout })));
 const Dashboard = lazy(() => import("@/pages/dashboard"));
@@ -104,6 +105,11 @@ function StudentRouter() {
       <Route path="/library/:category">
         <RequireStudent>
           <StudentLibraryCategory />
+        </RequireStudent>
+      </Route>
+      <Route path="/hadith">
+        <RequireStudent>
+          <StudentHadith />
         </RequireStudent>
       </Route>
       <Route path="/schedule">
