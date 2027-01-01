@@ -3,7 +3,7 @@ import { Play, Pause, Repeat, ListMusic, Eye, EyeOff } from "lucide-react";
 import { StudentLayout } from "@/components/student-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { HADITH, audioSrc } from "@/lib/hadith";
+import { HADITH, audioSrc, toggleHidden, toggleAllHidden } from "@/lib/hadith";
 
 export default function StudentHadith() {
   const audio = useRef<HTMLAudioElement>(null);
@@ -11,7 +11,8 @@ export default function StudentHadith() {
   const [playing, setPlaying] = useState(false);
   const [repeat, setRepeat] = useState(false);
   const [playAll, setPlayAll] = useState(false);
-  const [showUrdu, setShowUrdu] = useState(true);
+  const [hidden, setHidden] = useState<Set<number>>(new Set());
+  const allHidden = hidden.size === HADITH.length;
 
   function play(n: number) {
     const el = audio.current!;
@@ -38,9 +39,9 @@ export default function StudentHadith() {
       </div>
 
       <div className="flex flex-wrap gap-2 mb-6">
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setShowUrdu(!showUrdu)}>
-          {showUrdu ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          {showUrdu ? "Hide translation" : "Show translation"}
+        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setHidden(toggleAllHidden)}>
+          {allHidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+          {allHidden ? "Show all translations" : "Hide all translations"}
         </Button>
       </div>
 
@@ -55,16 +56,27 @@ export default function StudentHadith() {
                   <div className="text-sm font-medium">
                     Hadith {n} <span className="text-muted-foreground font-normal">· no. {h.book}</span>
                   </div>
+                  <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setHidden((s) => toggleHidden(s, n))}
+                    aria-label={hidden.has(n) ? "Show translation" : "Hide translation"}
+                    title={hidden.has(n) ? "Show translation" : "Hide translation"}
+                  >
+                    {hidden.has(n) ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
                   <Button size="sm" variant={active ? "default" : "secondary"} className="gap-1.5" onClick={() => play(n)}>
                     {active && playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                     {active && playing ? "Pause" : "Play"}
                   </Button>
+                  </div>
                 </div>
                 <p dir="rtl" lang="ar" className="text-2xl leading-[2.4]" style={{ fontFamily: "Amiri, serif" }}>
                   <span className="text-muted-foreground text-xl">{h.isnad} </span>
                   {h.matn}
                 </p>
-                {showUrdu && (
+                {!hidden.has(n) && (
                   <p dir="rtl" lang="ur" className="text-base leading-[2.4] text-muted-foreground" style={{ fontFamily: "'Noto Nastaliq Urdu', serif" }}>
                     {h.urdu}
                   </p>

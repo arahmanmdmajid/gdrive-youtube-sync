@@ -193,3 +193,14 @@ export const HADITH: Hadith[] = [
     urdu: "مصیبت بات (زبان) کے ساتھ وابستہ کر دی گئی ہے۔",
   },
 ];
+
+// Which cards (1 to 30) have their translation hidden.
+export function toggleHidden(hidden: ReadonlySet<number>, n: number): Set<number> {
+  const next = new Set(hidden);
+  if (!next.delete(n)) next.add(n);
+  return next;
+}
+
+export function toggleAllHidden(hidden: ReadonlySet<number>): Set<number> {
+  return new Set(hidden.size === HADITH.length ? [] : HADITH.map((_, i) => i + 1));
+}
